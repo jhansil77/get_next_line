@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jhannsil <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/19 19:20:05 by jhannsil          #+#    #+#             */
+/*   Updated: 2026/08/19 19:20:06 by jhannsil         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 size_t	ft_strlen(const char *str)
@@ -19,7 +31,7 @@ char	*ft_strchr(const char *s, int c)
 		return (NULL);
 	while (s[i])
 	{
-		if(s[i] == (char)c)
+		if (s[i] == (char)c)
 			return ((char *)&s[i]);
 		i++;
 	}
@@ -73,8 +85,8 @@ char	*ft_strjoin(char *s1, char *s2)
 
 	if (!s1)
 	{
-		s1 = malloc (sizeof(char) * 1);
-		if(!s1)
+		s1 = malloc(sizeof(char) * 1);
+		if (!s1)
 			return (NULL);
 		s1[0] = '\0';
 	}
@@ -101,7 +113,7 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 	if (start >= s_len)
 	{
 		ptr = malloc(sizeof(char) * 1);
-		if(ptr)
+		if (ptr)
 			*ptr = '\0';
 		return (ptr);
 	}
@@ -112,5 +124,4 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 		return (NULL);
 	ft_strlcpy(ptr, s + start, len + 1);
 	return (ptr);
-
 }

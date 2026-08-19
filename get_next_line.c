@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jhannsil <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/19 19:19:41 by jhannsil          #+#    #+#             */
+/*   Updated: 2026/08/19 19:19:43 by jhannsil         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 static char	*read_file(int fd, char *buffer)
@@ -18,17 +30,17 @@ static char	*read_file(int fd, char *buffer)
 			return (NULL);
 		}
 		if (bytes_read == 0)
-			break;
+			break ;
 		tmp[bytes_read] = '\0';
 		buffer = ft_strjoin(buffer, tmp);
 	}
-	free (tmp);
+	free(tmp);
 	return (buffer);
 }
 
 static char	*extract_line(char *buffer)
 {
-	int		i;
+	int	i;
 
 	i = 0;
 	if (!buffer || !buffer[i])
@@ -55,7 +67,7 @@ static char	*update_buffer(char *buffer)
 	}
 	new_buffer = ft_substr(buffer, i + 1, ft_strlen(buffer) - i - 1);
 	free(buffer);
-	return(new_buffer);
+	return (new_buffer);
 }
 
 char	*get_next_line(int fd)
